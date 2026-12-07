@@ -1,0 +1,59 @@
+<h2 class="titulo-pagina">Pets</h2>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-4">
+      <app-pet-form [petEmEdicao]="petEmEdicao" (salvo)="aoSalvarPet()" (cancelado)="cancelarEdicao()"></app-pet-form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="d-flex align-items-baseline justify-content-between">
+        <h3 class="titulo-card">Pets cadastrados</h3>
+        <small class="text-secondary">{{ listaPets.length }} cadastrado(s)</small>
+      </div>
+
+      <p-table [value]="listaPets" dataKey="id" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Pet</th>
+            <th>Nascimento</th>
+            <th>Vacina até</th>
+            <th>Tutor</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-pet>
+          <tr [class.linha-em-edicao]="pet.id === petEmEdicao?.id">
+            <td>
+              <strong>{{ pet.nome }}</strong>
+              <div class="text-secondary small">{{ descreverEspecie(pet) }}</div>
+            </td>
+            <td class="text-nowrap">{{ pet.dataNascimento | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-nowrap">{{ pet.validadeVacina | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              {{ pet.nomeTutor }}
+              <div class="text-secondary small">{{ pet.telefoneTutor }}</div>
+            </td>
+            <td class="text-end text-nowrap">
+              <button pButton type="button" icon="pi pi-pencil" label="Editar"
+                class="p-button-text p-button-sm" (click)="editarPet(pet)"></button>
+              <button pButton type="button" icon="pi pi-trash" label="Excluir"
+                class="p-button-text p-button-sm p-button-danger" (click)="excluirPet($event, pet)"></button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5" class="text-center text-secondary">Nenhum pet cadastrado.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-confirmPopup></p-confirmPopup>

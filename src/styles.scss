@@ -2,3 +2,20 @@ body {
   margin: 0;
   background-color: #f5f7f8;
 }
+
+.titulo-pagina {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.titulo-card {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.form-control.ng-invalid.ng-touched,
+p-dropdown.ng-invalid.ng-touched .p-dropdown {
+  border-color: var(--bs-danger);
+}

@@ -1,0 +1,32 @@
+.cabecalho {
+  background-color: #0f766e;
+  color: #ffffff;
+  padding: 0.75rem 0;
+}
+
+.marca {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.menu {
+  display: flex;
+  gap: 0.5rem;
+
+  a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.ativo {
+      background-color: rgba(255, 255, 255, 0.18);
+      opacity: 1;
+    }
+  }
+}

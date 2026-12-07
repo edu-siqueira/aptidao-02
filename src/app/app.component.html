@@ -1,1 +1,19 @@
-<router-outlet></router-outlet>
+<header class="cabecalho">
+  <div class="container d-flex align-items-center justify-content-between">
+    <span class="marca">
+      <i class="pi pi-home me-2"></i>PetStay
+    </span>
+    <nav class="menu">
+      <a routerLink="/reservas" routerLinkActive="ativo">
+        <i class="pi pi-calendar me-1"></i>Reservas
+      </a>
+      <a routerLink="/pets" routerLinkActive="ativo">
+        <i class="pi pi-heart me-1"></i>Pets
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="container py-4">
+  <router-outlet></router-outlet>
+</main>

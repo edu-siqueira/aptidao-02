@@ -1,0 +1,66 @@
+<form [formGroup]="formPet" (ngSubmit)="salvar()" novalidate>
+  <h3 class="titulo-card">{{ pet ? 'Editar pet' : 'Novo pet' }}</h3>
+
+  <div class="mb-3">
+    <label for="nome" class="form-label">Nome do pet</label>
+    <input id="nome" type="text" class="form-control" formControlName="nome" maxlength="60" />
+    <small class="text-danger" *ngIf="campoInvalido('nome')">
+      <span *ngIf="formPet.controls.nome.hasError('required')">Campo obrigatório.</span>
+      <span *ngIf="formPet.controls.nome.hasError('minlength')">Use de 2 a 60 caracteres.</span>
+    </small>
+  </div>
+
+  <div class="mb-3">
+    <label for="especie" class="form-label">Espécie</label>
+    <p-dropdown inputId="especie" formControlName="especie" [options]="especies" optionLabel="descricao"
+      optionValue="valor" placeholder="Selecione" styleClass="w-100"></p-dropdown>
+    <small class="text-danger" *ngIf="campoInvalido('especie')">Selecione a espécie.</small>
+  </div>
+
+  <div class="mb-3" *ngIf="ehCao">
+    <label for="porte" class="form-label">Porte</label>
+    <p-dropdown inputId="porte" formControlName="porte" [options]="portes" placeholder="Selecione"
+      styleClass="w-100"></p-dropdown>
+    <small class="text-danger" *ngIf="campoInvalido('porte')">Informe o porte do cão.</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="dataNascimento" class="form-label">Data de nascimento</label>
+    <input id="dataNascimento" type="date" class="form-control" formControlName="dataNascimento" />
+    <small class="text-danger" *ngIf="campoInvalido('dataNascimento')">
+      <span *ngIf="formPet.controls.dataNascimento.hasError('required')">Informe a data de nascimento.</span>
+      <span *ngIf="formPet.controls.dataNascimento.hasError('dataFutura')">Não pode ser uma data futura.</span>
+    </small>
+  </div>
+
+  <div class="mb-3">
+    <label for="validadeVacina" class="form-label">Vacina válida até</label>
+    <input id="validadeVacina" type="date" class="form-control" formControlName="validadeVacina" />
+    <small class="text-danger" *ngIf="campoInvalido('validadeVacina')">Informe a validade da vacina.</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="nomeTutor" class="form-label">Nome do tutor</label>
+    <input id="nomeTutor" type="text" class="form-control" formControlName="nomeTutor" maxlength="60" />
+    <small class="text-danger" *ngIf="campoInvalido('nomeTutor')">
+      <span *ngIf="formPet.controls.nomeTutor.hasError('required')">Campo obrigatório.</span>
+      <span *ngIf="formPet.controls.nomeTutor.hasError('minlength')">Use de 2 a 60 caracteres.</span>
+    </small>
+  </div>
+
+  <div class="mb-4">
+    <label for="telefoneTutor" class="form-label">Telefone do tutor</label>
+    <input id="telefoneTutor" type="tel" class="form-control" formControlName="telefoneTutor"
+      placeholder="(85) 99999-0000" />
+    <small class="text-danger" *ngIf="campoInvalido('telefoneTutor')">
+      <span *ngIf="formPet.controls.telefoneTutor.hasError('required')">Campo obrigatório.</span>
+      <span *ngIf="formPet.controls.telefoneTutor.hasError('pattern')">Informe DDD + número (10 ou 11 dígitos).</span>
+    </small>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button pButton type="submit" icon="pi pi-check" [label]="pet ? 'Salvar alterações' : 'Cadastrar pet'"></button>
+    <button pButton type="button" *ngIf="pet" icon="pi pi-times" label="Cancelar edição"
+      class="p-button-outlined p-button-secondary" (click)="cancelar()"></button>
+  </div>
+</form>
