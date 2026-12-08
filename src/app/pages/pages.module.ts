@@ -14,12 +14,14 @@ import { TableModule } from 'primeng/table';
 import { PetFormComponent } from './pets/pet-form/pet-form.component';
 import { PetsComponent } from './pets/pets.component';
 import { ReservasComponent } from './reservas/reservas.component';
+import { ReservaFormComponent } from './reservas/reserva-form/reserva-form.component';
 
 @NgModule({
   declarations: [
     PetsComponent,
     PetFormComponent,
-    ReservasComponent
+    ReservasComponent,
+    ReservaFormComponent
   ],
   imports: [
     CommonModule,

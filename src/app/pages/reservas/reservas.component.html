@@ -1,1 +1,10 @@
 <h2 class="titulo-pagina">Reservas</h2>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card p-4">
+      <app-reserva-form [listaPets]="listaPets" [listaReservas]="listaReservas" [reservaEmEdicao]="reservaEmEdicao"
+        (salvo)="aoSalvarReserva()" (cancelado)="cancelarEdicao()"></app-reserva-form>
+    </div>
+  </div>
+</div>

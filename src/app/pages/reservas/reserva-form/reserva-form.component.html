@@ -1,0 +1,36 @@
+<form [formGroup]="formReserva" (ngSubmit)="salvar()" novalidate>
+  <h3 class="titulo-card">{{ reserva ? 'Editar reserva' : 'Nova reserva' }}</h3>
+
+  <div class="mb-3">
+    <label for="idPet" class="form-label">Pet</label>
+    <p-dropdown inputId="idPet" formControlName="idPet" [options]="opcoesPets" optionLabel="descricao"
+      optionValue="valor" placeholder="Selecione" emptyMessage="Nenhum pet cadastrado." styleClass="w-100"></p-dropdown>
+    <small class="text-danger" *ngIf="campoInvalido('idPet')">Selecione o pet.</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="dataEntrada" class="form-label">Entrada</label>
+    <input id="dataEntrada" type="date" class="form-control" formControlName="dataEntrada" />
+    <small class="text-danger" *ngIf="campoInvalido('dataEntrada')">Informe a entrada.</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="dataSaida" class="form-label">Saída</label>
+    <input id="dataSaida" type="date" class="form-control" formControlName="dataSaida"
+      [class.is-invalid]="periodoInvalido" />
+    <small class="text-danger" *ngIf="campoInvalido('dataSaida')">Informe a saída.</small>
+    <small class="text-danger" *ngIf="periodoInvalido">A saída deve ser depois da entrada.</small>
+  </div>
+
+  <div class="form-check mb-4">
+    <input id="incluiBanho" type="checkbox" class="form-check-input" formControlName="incluiBanho" />
+    <label for="incluiBanho" class="form-check-label">Incluir banho ({{ valorBanho | currency }})</label>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button pButton type="submit" icon="pi pi-check"
+      [label]="reserva ? 'Salvar alterações' : 'Cadastrar reserva'"></button>
+    <button pButton type="button" *ngIf="reserva" icon="pi pi-times" label="Cancelar edição"
+      class="p-button-outlined p-button-secondary" (click)="cancelar()"></button>
+  </div>
+</form>
