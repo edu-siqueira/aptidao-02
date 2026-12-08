@@ -6,9 +6,12 @@ import { RoutesModule } from './routes.module';
 // PrimeNG
 import { ConfirmationService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { CalendarModule } from 'primeng/calendar';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { DropdownModule } from 'primeng/dropdown';
+import { SelectButtonModule } from 'primeng/selectbutton';
 import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
 
 // Components
 import { PetFormComponent } from './pets/pet-form/pet-form.component';
@@ -28,9 +31,12 @@ import { ReservaFormComponent } from './reservas/reserva-form/reserva-form.compo
     ReactiveFormsModule,
     RoutesModule,
     ButtonModule,
+    CalendarModule,
     ConfirmPopupModule,
     DropdownModule,
-    TableModule
+    SelectButtonModule,
+    TableModule,
+    TagModule
   ],
   providers: [
     ConfirmationService

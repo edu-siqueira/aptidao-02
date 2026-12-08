@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Pet, Porte } from 'src/app/models/pet';
 import { Reserva } from 'src/app/models/reserva';
 import { ReservaService } from 'src/app/services/reserva.service';
-import { converterData, dataAtual, formatarData } from 'src/app/utils/datas';
+import { converterData, converterParaTexto, dataAtual, formatarData } from 'src/app/utils/datas';
 import { saidaDepoisDaEntradaValidator } from 'src/app/utils/saida-depois-da-entrada.validator';
 
 const VALOR_DIARIA_CAO: Record<Porte, number> = { P: 60, M: 80, G: 100 };
@@ -44,8 +44,8 @@ export class ReservaFormComponent {
 
   public formReserva = new FormGroup({
     idPet: new FormControl<number | null>(null, Validators.required),
-    dataEntrada: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    dataSaida: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    dataEntrada: new FormControl<Date | null>(null, Validators.required),
+    dataSaida: new FormControl<Date | null>(null, Validators.required),
     incluiBanho: new FormControl(false, { nonNullable: true })
   }, { validators: saidaDepoisDaEntradaValidator('dataEntrada', 'dataSaida') });
 
@@ -75,7 +75,9 @@ export class ReservaFormComponent {
       return;
     }
 
-    const { idPet, dataEntrada, dataSaida, incluiBanho } = this.formReserva.getRawValue();
+    const { idPet, incluiBanho, ...periodo } = this.formReserva.getRawValue();
+    const dataEntrada = converterParaTexto(periodo.dataEntrada as Date);
+    const dataSaida = converterParaTexto(periodo.dataSaida as Date);
     const pet = this.pets.find((petCadastrado) => petCadastrado.id === idPet);
 
     if (!pet) {
@@ -192,7 +194,12 @@ export class ReservaFormComponent {
 
   private preencherFormulario(): void {
     if (this.reserva) {
-      this.formReserva.reset(this.reserva);
+      this.formReserva.reset({
+        idPet: this.reserva.idPet,
+        dataEntrada: converterData(this.reserva.dataEntrada),
+        dataSaida: converterData(this.reserva.dataSaida),
+        incluiBanho: this.reserva.incluiBanho
+      });
     } else {
       this.formReserva.reset();
     }

@@ -10,14 +10,15 @@
 
   <div class="mb-3">
     <label for="dataEntrada" class="form-label">Entrada</label>
-    <input id="dataEntrada" type="date" class="form-control" formControlName="dataEntrada" />
+    <p-calendar inputId="dataEntrada" formControlName="dataEntrada" [showIcon]="true" [showButtonBar]="true"
+      placeholder="dd/mm/aaaa" styleClass="w-100"></p-calendar>
     <small class="text-danger" *ngIf="campoInvalido('dataEntrada')">Informe a entrada.</small>
   </div>
 
   <div class="mb-3">
     <label for="dataSaida" class="form-label">Saída</label>
-    <input id="dataSaida" type="date" class="form-control" formControlName="dataSaida"
-      [class.is-invalid]="periodoInvalido" />
+    <p-calendar inputId="dataSaida" formControlName="dataSaida" [showIcon]="true" [showButtonBar]="true"
+      placeholder="dd/mm/aaaa" styleClass="w-100" [class.campo-invalido]="periodoInvalido"></p-calendar>
     <small class="text-danger" *ngIf="campoInvalido('dataSaida')">Informe a saída.</small>
     <small class="text-danger" *ngIf="periodoInvalido">A saída deve ser depois da entrada.</small>
   </div>

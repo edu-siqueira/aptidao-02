@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Especie, Pet, Porte } from 'src/app/models/pet';
 import { PetService } from 'src/app/services/pet.service';
 import { dataNaoFuturaValidator } from 'src/app/utils/data-nao-futura.validator';
+import { converterData, converterParaTexto } from 'src/app/utils/datas';
 
 @Component({
   selector: 'app-pet-form',
@@ -27,6 +28,7 @@ export class PetFormComponent implements OnInit {
   ];
 
   public portes: Porte[] = ['P', 'M', 'G'];
+  public hoje = new Date();
 
   public formPet = new FormGroup({
     nome: new FormControl('', {
@@ -35,11 +37,8 @@ export class PetFormComponent implements OnInit {
     }),
     especie: new FormControl<Especie | null>(null, Validators.required),
     porte: new FormControl<Porte | null>(null),
-    dataNascimento: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, dataNaoFuturaValidator()]
-    }),
-    validadeVacina: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    dataNascimento: new FormControl<Date | null>(null, [Validators.required, dataNaoFuturaValidator()]),
+    validadeVacina: new FormControl<Date | null>(null, Validators.required),
     nomeTutor: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(2), Validators.maxLength(60)]
@@ -110,7 +109,11 @@ export class PetFormComponent implements OnInit {
 
   private preencherFormulario(): void {
     if (this.pet) {
-      this.formPet.reset(this.pet);
+      this.formPet.reset({
+        ...this.pet,
+        dataNascimento: converterData(this.pet.dataNascimento),
+        validadeVacina: converterData(this.pet.validadeVacina)
+      });
     } else {
       this.formPet.reset();
     }
@@ -123,8 +126,8 @@ export class PetFormComponent implements OnInit {
       nome: valores.nome.trim(),
       especie: valores.especie as Especie,
       porte: valores.porte,
-      dataNascimento: valores.dataNascimento,
-      validadeVacina: valores.validadeVacina,
+      dataNascimento: converterParaTexto(valores.dataNascimento as Date),
+      validadeVacina: converterParaTexto(valores.validadeVacina as Date),
       nomeTutor: valores.nomeTutor.trim(),
       telefoneTutor: this.formatarTelefone(valores.telefoneTutor)
     };

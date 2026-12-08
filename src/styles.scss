@@ -16,6 +16,8 @@ body {
 }
 
 .form-control.ng-invalid.ng-touched,
-p-dropdown.ng-invalid.ng-touched .p-dropdown {
+p-dropdown.ng-invalid.ng-touched .p-dropdown,
+p-calendar.ng-invalid.ng-touched .p-inputtext,
+p-calendar.campo-invalido .p-inputtext {
   border-color: var(--bs-danger);
 }

@@ -1,12 +1,12 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { dataAtual } from './datas';
+import { converterParaTexto, dataAtual } from './datas';
 
 export function dataNaoFuturaValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
-    const data: string | null = control.value;
+    const data: Date | null = control.value;
 
     if (!data) return null;
 
-    return data > dataAtual() ? { dataFutura: true } : null;
+    return converterParaTexto(data) > dataAtual() ? { dataFutura: true } : null;
   };
 }

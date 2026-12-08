@@ -26,7 +26,8 @@
 
   <div class="mb-3">
     <label for="dataNascimento" class="form-label">Data de nascimento</label>
-    <input id="dataNascimento" type="date" class="form-control" formControlName="dataNascimento" />
+    <p-calendar inputId="dataNascimento" formControlName="dataNascimento" [maxDate]="hoje" [showIcon]="true"
+      [showButtonBar]="true" placeholder="dd/mm/aaaa" styleClass="w-100"></p-calendar>
     <small class="text-danger" *ngIf="campoInvalido('dataNascimento')">
       <span *ngIf="formPet.controls.dataNascimento.hasError('required')">Informe a data de nascimento.</span>
       <span *ngIf="formPet.controls.dataNascimento.hasError('dataFutura')">Não pode ser uma data futura.</span>
@@ -35,7 +36,8 @@
 
   <div class="mb-3">
     <label for="validadeVacina" class="form-label">Vacina válida até</label>
-    <input id="validadeVacina" type="date" class="form-control" formControlName="validadeVacina" />
+    <p-calendar inputId="validadeVacina" formControlName="validadeVacina" [showIcon]="true" [showButtonBar]="true"
+      placeholder="dd/mm/aaaa" styleClass="w-100"></p-calendar>
     <small class="text-danger" *ngIf="campoInvalido('validadeVacina')">Informe a validade da vacina.</small>
   </div>
 

@@ -7,4 +7,70 @@
         (salvo)="aoSalvarReserva()" (cancelado)="cancelarEdicao()"></app-reserva-form>
     </div>
   </div>
+
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h3 class="titulo-card mb-0">Reservas cadastradas</h3>
+        <p-selectButton [options]="opcoesFiltro" [formControl]="filtroStatus" optionLabel="label"
+          optionValue="value" [allowEmpty]="false"></p-selectButton>
+      </div>
+
+      <p-table [value]="reservasExibidas" dataKey="id" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Pet</th>
+            <th>Período</th>
+            <th>Diárias</th>
+            <th>Valor total</th>
+            <th>Status</th>
+            <th>Multa</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-reserva>
+          <tr [class.linha-em-edicao]="reserva.id === reservaEmEdicao?.id">
+            <td>
+              <strong>{{ nomePet(reserva) }}</strong>
+              <div class="text-secondary small">{{ descreverEspecie(reserva) }}</div>
+            </td>
+            <td class="text-nowrap">
+              {{ reserva.dataEntrada | date: 'dd/MM/yyyy' }}
+              <div class="text-secondary small">a {{ reserva.dataSaida | date: 'dd/MM/yyyy' }}</div>
+            </td>
+            <td>
+              {{ reserva.quantidadeDiarias }}
+              <div class="text-secondary small">{{ reserva.incluiBanho ? 'com banho' : 'sem banho' }}</div>
+            </td>
+            <td class="text-nowrap">{{ reserva.valorTotal | currency }}</td>
+            <td>
+              <p-tag [value]="estaAgendada(reserva) ? 'Agendada' : 'Cancelada'"
+                [severity]="estaAgendada(reserva) ? 'success' : 'danger'"></p-tag>
+            </td>
+            <td class="text-nowrap">
+              <span *ngIf="!estaAgendada(reserva)">{{ reserva.valorMulta | currency }}</span>
+              <span *ngIf="estaAgendada(reserva)" class="text-secondary">-</span>
+            </td>
+            <td class="text-end text-nowrap">
+              <ng-container *ngIf="estaAgendada(reserva)">
+                <button pButton type="button" icon="pi pi-pencil" label="Editar"
+                  class="p-button-text p-button-sm" (click)="editarReserva(reserva)"></button>
+                <button pButton type="button" icon="pi pi-ban" label="Cancelar"
+                  class="p-button-text p-button-sm p-button-danger" (click)="cancelarReserva($event, reserva)"></button>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center text-secondary">Nenhuma reserva encontrada.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
 </div>
+
+<p-confirmPopup></p-confirmPopup>
