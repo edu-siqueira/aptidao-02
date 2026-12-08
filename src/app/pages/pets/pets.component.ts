@@ -8,8 +8,7 @@ import { ReservaService } from 'src/app/services/reserva.service';
 
 @Component({
   selector: 'app-pets',
-  templateUrl: './pets.component.html',
-  styleUrl: './pets.component.scss'
+  templateUrl: './pets.component.html'
 })
 export class PetsComponent implements OnInit {
   public listaPets: Pet[] = [];
@@ -26,13 +25,6 @@ export class PetsComponent implements OnInit {
   ngOnInit(): void {
     this.listarPets();
     this.listarReservas();
-  }
-
-  public listarPets(): void {
-    this.petService.listar().subscribe({
-      next: (pets) => this.listaPets = pets.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
-      error: () => this.toastr.error('Não foi possível listar os pets.')
-    });
   }
 
   public descreverEspecie(pet: Pet): string {
@@ -54,7 +46,7 @@ export class PetsComponent implements OnInit {
 
   public excluirPet(event: Event, pet: Pet): void {
     if (this.possuiReservaAgendada(pet)) {
-      this.toastr.error(`O pet ${pet.nome} possui reserva agendada e não pode ser excluído.`);
+      this.toastr.error(`O pet ${pet.nome} possui reserva agendada e não pode ser excluído.`, 'Erro');
       return;
     }
 
@@ -71,20 +63,27 @@ export class PetsComponent implements OnInit {
   private confirmarExclusao(pet: Pet): void {
     this.petService.excluir(pet.id).subscribe({
       next: () => {
-        this.toastr.success('Pet excluído.');
+        this.toastr.success('Pet excluído.', 'Sucesso');
         if (this.petEmEdicao?.id === pet.id) {
           this.petEmEdicao = null;
         }
         this.listarPets();
       },
-      error: () => this.toastr.error('Não foi possível excluir o pet.')
+      error: () => this.toastr.error('Não foi possível excluir o pet.', 'Erro')
+    });
+  }
+
+  private listarPets(): void {
+    this.petService.listar().subscribe({
+      next: (pets) => this.listaPets = pets.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
+      error: () => this.toastr.error('Não foi possível listar os pets.', 'Erro')
     });
   }
 
   private listarReservas(): void {
     this.reservaService.listar().subscribe({
       next: (reservas) => this.listaReservas = reservas,
-      error: () => this.toastr.error('Não foi possível listar as reservas.')
+      error: () => this.toastr.error('Não foi possível listar as reservas.', 'Erro')
     });
   }
 

@@ -8,8 +8,7 @@ import { converterData, converterParaTexto } from 'src/app/utils/datas';
 
 @Component({
   selector: 'app-pet-form',
-  templateUrl: './pet-form.component.html',
-  styleUrl: './pet-form.component.scss'
+  templateUrl: './pet-form.component.html'
 })
 export class PetFormComponent implements OnInit {
   @Input() set petEmEdicao(pet: Pet | null) {
@@ -70,7 +69,7 @@ export class PetFormComponent implements OnInit {
   public salvar(): void {
     if (this.formPet.invalid) {
       this.formPet.markAllAsTouched();
-      this.toastr.error('Verifique os campos marcados.');
+      this.toastr.error('Verifique os campos marcados.', 'Erro');
       return;
     }
 
@@ -82,11 +81,11 @@ export class PetFormComponent implements OnInit {
 
     operacao.subscribe({
       next: () => {
-        this.toastr.success(mensagem);
+        this.toastr.success(mensagem, 'Sucesso');
         this.formPet.reset();
         this.salvo.emit();
       },
-      error: () => this.toastr.error('Não foi possível salvar o pet.')
+      error: () => this.toastr.error('Não foi possível salvar o pet.', 'Erro')
     });
   }
 

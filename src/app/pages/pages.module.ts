@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RoutesModule } from './routes.module';
@@ -39,7 +39,9 @@ import { ReservaFormComponent } from './reservas/reserva-form/reserva-form.compo
     TagModule
   ],
   providers: [
-    ConfirmationService
+    ConfirmationService,
+    CurrencyPipe,
+    DatePipe
   ]
 })
 export class PagesModule { }

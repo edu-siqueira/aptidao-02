@@ -12,8 +12,8 @@
     <div class="card p-4">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <h3 class="titulo-card mb-0">Reservas cadastradas</h3>
-        <p-selectButton [options]="opcoesFiltro" [formControl]="filtroStatus" optionLabel="label"
-          optionValue="value" [allowEmpty]="false"></p-selectButton>
+        <p-selectButton [options]="opcoesFiltro" [formControl]="filtroStatus" optionLabel="descricao"
+          optionValue="valor" [allowEmpty]="false"></p-selectButton>
       </div>
 
       <p-table [value]="reservasExibidas" dataKey="id" styleClass="p-datatable-sm">

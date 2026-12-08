@@ -1,11 +1,11 @@
-import { formatCurrency } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Pet, Porte } from 'src/app/models/pet';
 import { Reserva } from 'src/app/models/reserva';
 import { ReservaService } from 'src/app/services/reserva.service';
-import { converterData, converterParaTexto, dataAtual, formatarData } from 'src/app/utils/datas';
+import { converterData, converterParaTexto, dataAtual } from 'src/app/utils/datas';
 import { saidaDepoisDaEntradaValidator } from 'src/app/utils/saida-depois-da-entrada.validator';
 
 const VALOR_DIARIA_CAO: Record<Porte, number> = { P: 60, M: 80, G: 100 };
@@ -18,8 +18,7 @@ const MILISSEGUNDOS_POR_DIA = 24 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-reserva-form',
-  templateUrl: './reserva-form.component.html',
-  styleUrl: './reserva-form.component.scss'
+  templateUrl: './reserva-form.component.html'
 })
 export class ReservaFormComponent {
   @Input() set listaPets(pets: Pet[]) {
@@ -51,7 +50,9 @@ export class ReservaFormComponent {
 
   constructor(
     private reservaService: ReservaService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private datePipe: DatePipe,
+    private currencyPipe: CurrencyPipe
   ) { }
 
   get periodoInvalido(): boolean {
@@ -66,12 +67,12 @@ export class ReservaFormComponent {
   public salvar(): void {
     if (this.formReserva.invalid) {
       this.formReserva.markAllAsTouched();
-      this.toastr.error('Verifique os campos marcados.');
+      this.toastr.error('Verifique os campos marcados.', 'Erro');
       return;
     }
 
     if (this.reserva && this.reserva.status !== 'AGENDADA') {
-      this.toastr.error('Só reservas agendadas podem ser editadas.');
+      this.toastr.error('Só reservas agendadas podem ser editadas.', 'Erro');
       return;
     }
 
@@ -81,7 +82,7 @@ export class ReservaFormComponent {
     const pet = this.pets.find((petCadastrado) => petCadastrado.id === idPet);
 
     if (!pet) {
-      this.toastr.error('Pet não encontrado.');
+      this.toastr.error('Pet não encontrado.', 'Erro');
       return;
     }
 
@@ -90,7 +91,7 @@ export class ReservaFormComponent {
     const erro = this.validarRegras(pet, dataCadastro, dataEntrada, dataSaida, quantidadeDiarias);
 
     if (erro) {
-      this.toastr.error(erro);
+      this.toastr.error(erro, 'Erro');
       return;
     }
 
@@ -118,18 +119,18 @@ export class ReservaFormComponent {
     const operacao = this.reserva
       ? this.reservaService.editar({ ...dadosReserva, id: this.reserva.id })
       : this.reservaService.cadastrar(dadosReserva);
-    const valorFormatado = formatCurrency(valorTotal, 'pt-BR', 'R$');
+    const valorFormatado = this.formatarValor(valorTotal);
     const mensagem = this.reserva
       ? `Reserva alterada. Novo valor: ${valorFormatado}.`
       : `Reserva cadastrada. Valor: ${valorFormatado}.`;
 
     operacao.subscribe({
       next: () => {
-        this.toastr.success(mensagem);
+        this.toastr.success(mensagem, 'Sucesso');
         this.formReserva.reset();
         this.salvo.emit();
       },
-      error: () => this.toastr.error('Não foi possível salvar a reserva.')
+      error: () => this.toastr.error('Não foi possível salvar a reserva.', 'Erro')
     });
   }
 
@@ -145,7 +146,7 @@ export class ReservaFormComponent {
     quantidadeDiarias: number
   ): string | null {
     if (dataEntrada < dataCadastro) {
-      return `A entrada não pode ser anterior à data de cadastro da reserva (${formatarData(dataCadastro)}).`;
+      return `A entrada não pode ser anterior à data de cadastro da reserva (${this.formatarData(dataCadastro)}).`;
     }
 
     if (quantidadeDiarias > MAXIMO_DIARIAS) {
@@ -153,12 +154,12 @@ export class ReservaFormComponent {
     }
 
     if (pet.validadeVacina < dataSaida) {
-      return `A vacina do pet ${pet.nome} vence em ${formatarData(pet.validadeVacina)}, antes da saída em ${formatarData(dataSaida)}.`;
+      return `A vacina do pet ${pet.nome} vence em ${this.formatarData(pet.validadeVacina)}, antes da saída em ${this.formatarData(dataSaida)}.`;
     }
 
     const reservaConflitante = this.buscarReservaConflitante(pet.id, dataEntrada, dataSaida);
     if (reservaConflitante) {
-      return `O pet ${pet.nome} já possui reserva agendada entre ${formatarData(reservaConflitante.dataEntrada)} e ${formatarData(reservaConflitante.dataSaida)}.`;
+      return `O pet ${pet.nome} já possui reserva agendada entre ${this.formatarData(reservaConflitante.dataEntrada)} e ${this.formatarData(reservaConflitante.dataSaida)}.`;
     }
 
     return null;
@@ -189,7 +190,15 @@ export class ReservaFormComponent {
 
   private descreverPet(pet: Pet): string {
     const especie = pet.especie === 'CAO' ? `cão ${pet.porte}` : 'gato';
-    return `${pet.nome} (${especie}, vacina até ${formatarData(pet.validadeVacina)})`;
+    return `${pet.nome} (${especie}, vacina até ${this.formatarData(pet.validadeVacina)})`;
+  }
+
+  private formatarData(data: string): string {
+    return this.datePipe.transform(data, 'dd/MM/yyyy') ?? '';
+  }
+
+  private formatarValor(valor: number): string {
+    return this.currencyPipe.transform(valor) ?? '';
   }
 
   private preencherFormulario(): void {

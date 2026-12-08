@@ -9,4 +9,4 @@ npm install
 npm start
 ```
 
-Acesse `http://localhost:4200/`.
+Acesse `http://localhost:4201/`.

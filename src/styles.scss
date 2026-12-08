@@ -21,3 +21,7 @@ p-calendar.ng-invalid.ng-touched .p-inputtext,
 p-calendar.campo-invalido .p-inputtext {
   border-color: var(--bs-danger);
 }
+
+.linha-em-edicao {
+  background-color: #f0fdfa;
+}

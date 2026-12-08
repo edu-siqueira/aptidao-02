@@ -1,4 +1,4 @@
-import { formatCurrency } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -17,8 +17,7 @@ const MILISSEGUNDOS_POR_HORA = 60 * 60 * 1000;
 
 @Component({
   selector: 'app-reservas',
-  templateUrl: './reservas.component.html',
-  styleUrl: './reservas.component.scss'
+  templateUrl: './reservas.component.html'
 })
 export class ReservasComponent implements OnInit {
   public listaPets: Pet[] = [];
@@ -27,17 +26,18 @@ export class ReservasComponent implements OnInit {
   public reservaEmEdicao: Reserva | null = null;
 
   public filtroStatus = new FormControl<FiltroStatus>('TODAS', { nonNullable: true });
-  public opcoesFiltro: { label: string; value: FiltroStatus }[] = [
-    { label: 'Todas', value: 'TODAS' },
-    { label: 'Agendadas', value: 'AGENDADA' },
-    { label: 'Canceladas', value: 'CANCELADA' }
+  public opcoesFiltro: { descricao: string; valor: FiltroStatus }[] = [
+    { descricao: 'Todas', valor: 'TODAS' },
+    { descricao: 'Agendadas', valor: 'AGENDADA' },
+    { descricao: 'Canceladas', valor: 'CANCELADA' }
   ];
 
   constructor(
     private petService: PetService,
     private reservaService: ReservaService,
     private toastr: ToastrService,
-    private confirmationService: ConfirmationService
+    private confirmationService: ConfirmationService,
+    private currencyPipe: CurrencyPipe
   ) { }
 
   ngOnInit(): void {
@@ -75,7 +75,7 @@ export class ReservasComponent implements OnInit {
 
   public cancelarReserva(event: Event, reserva: Reserva): void {
     if (!this.estaAgendada(reserva)) {
-      this.toastr.error('Só reservas agendadas podem ser canceladas.');
+      this.toastr.error('Só reservas agendadas podem ser canceladas.', 'Erro');
       return;
     }
 
@@ -83,7 +83,7 @@ export class ReservasComponent implements OnInit {
 
     this.confirmationService.confirm({
       target: event.target as EventTarget,
-      message: `Multa de ${formatCurrency(valorMulta, 'pt-BR', 'R$')}. Confirmar?`,
+      message: `Multa de ${this.currencyPipe.transform(valorMulta)}. Confirmar?`,
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Sim, cancelar',
       rejectLabel: 'Não',
@@ -94,13 +94,13 @@ export class ReservasComponent implements OnInit {
   private confirmarCancelamento(reserva: Reserva, valorMulta: number): void {
     this.reservaService.editar({ ...reserva, status: 'CANCELADA', valorMulta }).subscribe({
       next: () => {
-        this.toastr.success(`Reserva cancelada. Multa: ${formatCurrency(valorMulta, 'pt-BR', 'R$')}.`);
+        this.toastr.success(`Reserva cancelada. Multa: ${this.currencyPipe.transform(valorMulta)}.`, 'Sucesso');
         if (this.reservaEmEdicao?.id === reserva.id) {
           this.reservaEmEdicao = null;
         }
         this.listarReservas();
       },
-      error: () => this.toastr.error('Não foi possível cancelar a reserva.')
+      error: () => this.toastr.error('Não foi possível cancelar a reserva.', 'Erro')
     });
   }
 
@@ -128,7 +128,7 @@ export class ReservasComponent implements OnInit {
   private listarPets(): void {
     this.petService.listar().subscribe({
       next: (pets) => this.listaPets = pets.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
-      error: () => this.toastr.error('Não foi possível listar os pets.')
+      error: () => this.toastr.error('Não foi possível listar os pets.', 'Erro')
     });
   }
 
@@ -138,7 +138,7 @@ export class ReservasComponent implements OnInit {
         this.listaReservas = reservas;
         this.aplicarFiltro();
       },
-      error: () => this.toastr.error('Não foi possível listar as reservas.')
+      error: () => this.toastr.error('Não foi possível listar as reservas.', 'Erro')
     });
   }
 }
